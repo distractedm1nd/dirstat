@@ -92,6 +92,85 @@ pub fn scan(
     rx.iter().collect()
 }
 
+/// Scan a directory tree in parallel, skipping any paths that start with
+/// a prefix in `skip_prefixes`. Otherwise identical to [`scan`].
+pub fn scan_with_skip(
+    root: &Path,
+    counter: &Arc<AtomicU64>,
+    current_path: &Arc<Mutex<PathBuf>>,
+    skip_prefixes: &[PathBuf],
+) -> Vec<ScanEntry> {
+    let (tx, rx) = channel::unbounded::<ScanEntry>();
+
+    let counter_clone = counter.clone();
+    let current_path_clone = current_path.clone();
+    let skip: Vec<PathBuf> = skip_prefixes.to_vec();
+
+    let walker = WalkBuilder::new(root)
+        .hidden(false)
+        .git_ignore(false)
+        .git_global(false)
+        .git_exclude(false)
+        .parents(false)
+        .follow_links(false)
+        .build_parallel();
+
+    walker.run(|| {
+        let tx = tx.clone();
+        let counter = counter_clone.clone();
+        let current_path = current_path_clone.clone();
+        let skip = skip.clone();
+
+        Box::new(move |entry| {
+            let entry = match entry {
+                Ok(e) => e,
+                Err(_) => return ignore::WalkState::Continue,
+            };
+
+            let path = entry.path();
+            // Skip pseudo-filesystem paths.
+            for prefix in &skip {
+                if path.starts_with(prefix) {
+                    return ignore::WalkState::Skip;
+                }
+            }
+
+            let meta = match entry.metadata() {
+                Ok(m) => m,
+                Err(_) => return ignore::WalkState::Continue,
+            };
+
+            #[cfg(unix)]
+            let disk_size = {
+                use std::os::unix::fs::MetadataExt;
+                meta.blocks() * 512
+            };
+
+            #[cfg(not(unix))]
+            let disk_size = meta.len();
+
+            let scan_entry = ScanEntry {
+                path: entry.into_path(),
+                size: meta.len(),
+                disk_size,
+                is_dir: meta.is_dir(),
+            };
+
+            counter.fetch_add(1, Ordering::Relaxed);
+
+            if let Ok(mut p) = current_path.lock() {
+                *p = scan_entry.path.clone();
+            }
+
+            let _ = tx.send(scan_entry);
+            ignore::WalkState::Continue
+        })
+    });
+
+    drop(tx);
+    rx.iter().collect()
+}
+
 /// Convenience: scan a directory and build a FileTree in one call.
 pub fn scan_and_build(
     root: &Path,
@@ -99,5 +178,16 @@ pub fn scan_and_build(
     current_path: &Arc<Mutex<PathBuf>>,
 ) -> FileTree {
     let entries = scan(root, counter, current_path);
+    build_tree(root, entries)
+}
+
+/// Convenience: scan a directory (with skip prefixes) and build a FileTree.
+pub fn scan_and_build_with_skip(
+    root: &Path,
+    counter: &Arc<AtomicU64>,
+    current_path: &Arc<Mutex<PathBuf>>,
+    skip_prefixes: &[PathBuf],
+) -> FileTree {
+    let entries = scan_with_skip(root, counter, current_path, skip_prefixes);
     build_tree(root, entries)
 }

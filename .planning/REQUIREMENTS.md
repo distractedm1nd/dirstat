@@ -1,0 +1,107 @@
+# Requirements: dirstat
+
+**Defined:** 2026-03-16
+**Core Value:** Fast, parallel filesystem scanning with an intuitive treemap visualization that helps users quickly find and reclaim disk space.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Scanning
+
+- [ ] **SCAN-01**: User can scan any directory path via CLI argument (default: /)
+- [ ] **SCAN-02**: Scanning uses lock-free parallel traversal via crossbeam + ignore
+- [ ] **SCAN-03**: User can toggle between apparent size and disk usage (allocated blocks)
+- [ ] **SCAN-04**: Scanner handles permission-denied errors gracefully and continues
+- [ ] **SCAN-05**: Scanner shows progress during scan (items scanned, current path, elapsed time)
+
+### Tree View
+
+- [ ] **TREE-01**: User can browse a directory tree sorted by size descending
+- [ ] **TREE-02**: Each directory shows cumulative size, file count, and percentage of parent
+- [ ] **TREE-03**: Sizes displayed in human-readable format (KiB/MiB/GiB)
+- [ ] **TREE-04**: User can navigate into/out of directories with keyboard (enter/backspace)
+- [ ] **TREE-05**: User can navigate up/down with arrow keys and vim keys (j/k)
+
+### Treemap
+
+- [ ] **TMAP-01**: Squarified treemap renders colored blocks in terminal cells, sized proportionally
+- [ ] **TMAP-02**: Treemap blocks are color-coded by file extension
+- [ ] **TMAP-03**: Dual-pane layout shows directory tree and treemap side by side
+
+### Extension Statistics
+
+- [ ] **EXTS-01**: Extension statistics panel shows top file types by total size
+- [ ] **EXTS-02**: Extension colors match treemap block colors
+
+### Operations
+
+- [ ] **OPS-01**: User can delete files/directories with a confirmation prompt
+- [ ] **OPS-02**: After deletion, affected subtree is rescanned and display updated
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Scanning
+
+- **SCAN-06**: Cross-filesystem boundary control (-x flag to stay on same device)
+- **SCAN-07**: Live tree building during scan (real-time updates vs scan-then-display)
+
+### Treemap
+
+- **TMAP-04**: Treemap drill-down (navigate into dir, treemap re-renders for subtree)
+
+### Navigation
+
+- **NAV-01**: Mouse support for clicking treemap blocks and tree items
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| GUI (GTK/Qt/egui) | TUI-only tool by design |
+| Network/remote filesystem support | Adds massive complexity; run dirstat on remote machine directly |
+| Windows/macOS support | Linux-focused for maximum scan performance |
+| Sunburst/pie chart visualization | Squarified treemap is the standard; over-engineering |
+| File content preview | Not a file manager |
+| Archive browsing (.zip/.tar as dirs) | File manager scope; show as regular files |
+| Undo delete | Would need trash system; confirmation prompt is sufficient |
+| Plugin/extension system | Single focused binary |
+| Export/save scan results | Nice-to-have, not core value |
+| Config file | Tool should work with zero config |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| SCAN-01 | Phase 1 | Pending |
+| SCAN-02 | Phase 1 | Pending |
+| SCAN-03 | Phase 1 | Pending |
+| SCAN-04 | Phase 1 | Pending |
+| SCAN-05 | Phase 1 | Pending |
+| TREE-01 | Phase 2 | Pending |
+| TREE-02 | Phase 2 | Pending |
+| TREE-03 | Phase 2 | Pending |
+| TREE-04 | Phase 2 | Pending |
+| TREE-05 | Phase 2 | Pending |
+| TMAP-01 | Phase 3 | Pending |
+| TMAP-02 | Phase 3 | Pending |
+| TMAP-03 | Phase 2 | Pending |
+| EXTS-01 | Phase 3 | Pending |
+| EXTS-02 | Phase 3 | Pending |
+| OPS-01 | Phase 4 | Pending |
+| OPS-02 | Phase 4 | Pending |
+
+**Coverage:**
+- v1 requirements: 17 total
+- Mapped to phases: 17
+- Unmapped: 0
+
+---
+*Requirements defined: 2026-03-16*
+*Last updated: 2026-03-16 after roadmap creation*

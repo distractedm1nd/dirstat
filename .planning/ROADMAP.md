@@ -29,11 +29,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Scan progress is visible during scanning (items scanned, current path, elapsed time)
   4. Permission-denied directories are skipped gracefully with scanning continuing
   5. Scan uses multiple CPU cores (observable via system monitor during large scans)
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
+- [ ] 01-01-PLAN.md — Arena tree data model, size utilities, and parallel scanner engine
+- [ ] 01-02-PLAN.md — CLI interface with clap, progress reporting with indicatif, scan orchestration
 
 ### Phase 2: Tree View TUI
 **Goal**: User can browse a size-sorted directory tree in a terminal interface and understand disk usage at a glance
@@ -83,7 +83,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Parallel Scanner | 0/? | Not started | - |
+| 1. Parallel Scanner | 0/2 | Planning complete | - |
 | 2. Tree View TUI | 0/? | Not started | - |
 | 3. Treemap and Extensions | 0/? | Not started | - |
 | 4. File Operations | 0/? | Not started | - |

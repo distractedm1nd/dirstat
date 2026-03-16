@@ -12,7 +12,7 @@ dirstat goes from empty Cargo project to a fully functional WinDirStat-like TUI 
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Parallel Scanner** - Arena-based tree, lock-free parallel directory traversal, CLI interface
+- [x] **Phase 1: Parallel Scanner** - Arena-based tree, lock-free parallel directory traversal, CLI interface (completed 2026-03-16)
 - [ ] **Phase 2: Tree View TUI** - Navigable directory tree in a ratatui dual-pane layout with scan progress
 - [ ] **Phase 3: Treemap and Extensions** - Squarified treemap visualization with extension-based coloring and statistics
 - [ ] **Phase 4: File Operations** - Delete files/directories with confirmation and automatic rescan
@@ -83,7 +83,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Parallel Scanner | 1/2 | In Progress|  |
+| 1. Parallel Scanner | 2/2 | Complete   | 2026-03-16 |
 | 2. Tree View TUI | 0/? | Not started | - |
 | 3. Treemap and Extensions | 0/? | Not started | - |
 | 4. File Operations | 0/? | Not started | - |

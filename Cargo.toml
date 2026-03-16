@@ -1,0 +1,14 @@
+[package]
+name = "dirstat"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.6.0", features = ["derive"] }
+crossbeam = "0.8.4"
+crossbeam-channel = "0.5.15"
+ignore = "0.4.25"
+indicatif = "0.18.4"
+
+[dev-dependencies]
+tempfile = "3.27.0"

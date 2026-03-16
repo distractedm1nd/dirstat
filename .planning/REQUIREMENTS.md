@@ -10,9 +10,9 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Scanning
 
 - [ ] **SCAN-01**: User can scan any directory path via CLI argument (default: /)
-- [ ] **SCAN-02**: Scanning uses lock-free parallel traversal via crossbeam + ignore
-- [ ] **SCAN-03**: User can toggle between apparent size and disk usage (allocated blocks)
-- [ ] **SCAN-04**: Scanner handles permission-denied errors gracefully and continues
+- [x] **SCAN-02**: Scanning uses lock-free parallel traversal via crossbeam + ignore
+- [x] **SCAN-03**: User can toggle between apparent size and disk usage (allocated blocks)
+- [x] **SCAN-04**: Scanner handles permission-denied errors gracefully and continues
 - [ ] **SCAN-05**: Scanner shows progress during scan (items scanned, current path, elapsed time)
 
 ### Tree View
@@ -80,9 +80,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | SCAN-01 | Phase 1 | Pending |
-| SCAN-02 | Phase 1 | Pending |
-| SCAN-03 | Phase 1 | Pending |
-| SCAN-04 | Phase 1 | Pending |
+| SCAN-02 | Phase 1 | Complete |
+| SCAN-03 | Phase 1 | Complete |
+| SCAN-04 | Phase 1 | Complete |
 | SCAN-05 | Phase 1 | Pending |
 | TREE-01 | Phase 2 | Pending |
 | TREE-02 | Phase 2 | Pending |

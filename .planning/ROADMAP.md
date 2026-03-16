@@ -32,8 +32,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 2 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Arena tree data model, size utilities, and parallel scanner engine
-- [ ] 01-02-PLAN.md — CLI interface with clap, progress reporting with indicatif, scan orchestration
+- [x] 01-01-PLAN.md — Arena tree data model, size utilities, and parallel scanner engine
+- [x] 01-02-PLAN.md — CLI interface with clap, progress reporting with indicatif, scan orchestration
 
 ### Phase 2: Tree View TUI
 **Goal**: User can browse a size-sorted directory tree in a terminal interface and understand disk usage at a glance
@@ -44,11 +44,11 @@ Plans:
   2. Each directory entry shows cumulative size, file count, and percentage of parent
   3. User can navigate up/down with arrow keys and j/k, enter directories with Enter, go back with Backspace
   4. Terminal window is split into two panes (tree left, treemap placeholder right) establishing the dual-pane layout
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
+- [ ] 02-01-PLAN.md — Tree view state machine, flattening logic, navigation, and unit tests
+- [ ] 02-02-PLAN.md — App struct, event loop, dual-pane UI rendering, and main.rs TUI integration
 
 ### Phase 3: Treemap and Extensions
 **Goal**: User can visually identify large files and file-type distribution through a colored treemap and extension statistics panel
@@ -84,6 +84,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Parallel Scanner | 2/2 | Complete   | 2026-03-16 |
-| 2. Tree View TUI | 0/? | Not started | - |
+| 2. Tree View TUI | 0/2 | Not started | - |
 | 3. Treemap and Extensions | 0/? | Not started | - |
 | 4. File Operations | 0/? | Not started | - |

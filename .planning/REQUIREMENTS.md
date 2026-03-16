@@ -17,11 +17,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Tree View
 
-- [ ] **TREE-01**: User can browse a directory tree sorted by size descending
-- [ ] **TREE-02**: Each directory shows cumulative size, file count, and percentage of parent
-- [ ] **TREE-03**: Sizes displayed in human-readable format (KiB/MiB/GiB)
-- [ ] **TREE-04**: User can navigate into/out of directories with keyboard (enter/backspace)
-- [ ] **TREE-05**: User can navigate up/down with arrow keys and vim keys (j/k)
+- [x] **TREE-01**: User can browse a directory tree sorted by size descending
+- [x] **TREE-02**: Each directory shows cumulative size, file count, and percentage of parent
+- [x] **TREE-03**: Sizes displayed in human-readable format (KiB/MiB/GiB)
+- [x] **TREE-04**: User can navigate into/out of directories with keyboard (enter/backspace)
+- [x] **TREE-05**: User can navigate up/down with arrow keys and vim keys (j/k)
 
 ### Treemap
 
@@ -84,11 +84,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SCAN-03 | Phase 1 | Complete |
 | SCAN-04 | Phase 1 | Complete |
 | SCAN-05 | Phase 1 | Complete |
-| TREE-01 | Phase 2 | Pending |
-| TREE-02 | Phase 2 | Pending |
-| TREE-03 | Phase 2 | Pending |
-| TREE-04 | Phase 2 | Pending |
-| TREE-05 | Phase 2 | Pending |
+| TREE-01 | Phase 2 | Complete |
+| TREE-02 | Phase 2 | Complete |
+| TREE-03 | Phase 2 | Complete |
+| TREE-04 | Phase 2 | Complete |
+| TREE-05 | Phase 2 | Complete |
 | TMAP-01 | Phase 3 | Pending |
 | TMAP-02 | Phase 3 | Pending |
 | TMAP-03 | Phase 2 | Pending |

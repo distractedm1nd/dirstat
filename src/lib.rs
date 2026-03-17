@@ -1,4 +1,6 @@
 pub mod app;
+pub mod color_map;
+pub mod ext_stats;
 pub mod progress;
 pub mod scanner;
 pub mod size;

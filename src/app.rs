@@ -1,9 +1,13 @@
 use std::io;
+use std::path::Path;
 use std::time::Duration;
 
 use crossterm::event::{self, Event, KeyCode, KeyEventKind};
+use ratatui::style::Color;
 use ratatui::DefaultTerminal;
 
+use crate::color_map::ExtensionColorMap;
+use crate::ext_stats::{self, ExtStat};
 use crate::size::SizeMode;
 use crate::tree::FileTree;
 use crate::tui_tree::TreeViewState;
@@ -15,18 +19,51 @@ pub struct App {
     pub size_mode: SizeMode,
     pub tree_state: TreeViewState,
     pub should_quit: bool,
+    pub color_map: ExtensionColorMap,
+    pub ext_stats: Vec<ExtStat>,
 }
 
 impl App {
     /// Create a new App from a scanned FileTree and size mode.
     pub fn new(tree: FileTree, size_mode: SizeMode) -> Self {
         let tree_state = TreeViewState::new(&tree);
+        let ext_stats = ext_stats::aggregate_extensions(&tree);
         App {
             tree,
             size_mode,
             tree_state,
             should_quit: false,
+            color_map: ExtensionColorMap::new(),
+            ext_stats,
         }
+    }
+
+    /// Build treemap items from the root's direct children.
+    ///
+    /// Returns (name, size, color) tuples for each child node.
+    pub fn treemap_items(&mut self) -> Vec<(String, u64, Color)> {
+        let children = self.tree.nodes[self.tree.root].children.clone();
+        let mut items = Vec::new();
+
+        for &child_id in &children {
+            let child = &self.tree.nodes[child_id];
+            let name = child.name.to_string_lossy().into_owned();
+            let size = self.size_mode.select(child.size, child.disk_size);
+
+            let ext = if child.is_dir {
+                "(dir)".to_string()
+            } else {
+                Path::new(&child.name)
+                    .extension()
+                    .map(|e| e.to_string_lossy().to_lowercase())
+                    .unwrap_or_else(|| "(no ext)".to_string())
+            };
+
+            let color = self.color_map.get_or_assign(&ext);
+            items.push((name, size, color));
+        }
+
+        items
     }
 
     /// Handle a single key press.

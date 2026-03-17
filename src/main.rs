@@ -1,8 +1,11 @@
 mod app;
+mod color_map;
+mod ext_stats;
 mod progress;
 mod scanner;
 mod size;
 mod tree;
+mod treemap_widget;
 mod tui_tree;
 mod ui;
 

@@ -48,6 +48,11 @@ impl ExtensionColorMap {
         color
     }
 
+    /// Immutable lookup: return the color for `ext` if previously assigned.
+    pub fn get(&self, ext: &str) -> Option<Color> {
+        self.map.get(ext).copied()
+    }
+
     /// Return all assigned (extension, color) pairs.
     pub fn entries(&self) -> Vec<(&str, Color)> {
         self.map.iter().map(|(k, &v)| (k.as_str(), v)).collect()

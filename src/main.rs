@@ -9,10 +9,13 @@ mod treemap_widget;
 mod tui_tree;
 mod ui;
 
+use std::io::stdout;
 use std::path::PathBuf;
 use std::process;
 
 use clap::Parser;
+use crossterm::event::{DisableMouseCapture, EnableMouseCapture};
+use crossterm::execute;
 
 use app::App;
 use progress::{setup_progress, spawn_updater};
@@ -84,10 +87,12 @@ fn main() {
     // Launch TUI.
     let mut app = App::new(tree, mode);
     let mut terminal = ratatui::init();
-    if let Err(e) = app.run(&mut terminal) {
-        ratatui::restore();
+    let _ = execute!(stdout(), EnableMouseCapture);
+    let result = app.run(&mut terminal);
+    let _ = execute!(stdout(), DisableMouseCapture);
+    ratatui::restore();
+    if let Err(e) = result {
         eprintln!("error: {}", e);
         process::exit(1);
     }
-    ratatui::restore();
 }

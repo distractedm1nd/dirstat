@@ -1,15 +1,14 @@
+use ratatui::buffer::Buffer;
 use ratatui::layout::{Constraint, Layout, Rect};
-use ratatui::style::{Color, Style};
-use ratatui::text::{Line, Span};
-use ratatui::widgets::{Block, Borders, List, ListItem, ListState};
+use ratatui::style::{Color, Modifier, Style};
+use ratatui::widgets::{Block, Borders, Clear, List, ListItem, ListState};
 use ratatui::Frame;
 
 use crate::app::App;
-use crate::size::format_size;
-use crate::treemap_widget::{compute_treemap_blocks, TreemapWidget};
+use crate::treemap_widget::TreemapWidget;
 use crate::tui_tree::format_row;
 
-/// Draw the full application UI: tree pane (left) and treemap + stats (right).
+/// Draw the full application UI: tree pane (left) and treemap (right).
 pub fn draw(frame: &mut Frame, app: &mut App) {
     let chunks = Layout::horizontal([
         Constraint::Percentage(50),
@@ -18,7 +17,8 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
     .split(frame.area());
 
     render_tree(frame, app, chunks[0]);
-    render_right_pane(frame, app, chunks[1]);
+    render_treemap(frame, app, chunks[1]);
+    render_tooltip(frame, app);
 }
 
 /// Render the tree view in the left pane.
@@ -46,56 +46,130 @@ fn render_tree(frame: &mut Frame, app: &mut App, area: Rect) {
     frame.render_stateful_widget(list, area, &mut list_state);
 }
 
-/// Render the right pane: treemap (top 70%) and extension stats (bottom 30%).
-fn render_right_pane(frame: &mut Frame, app: &mut App, area: Rect) {
-    let chunks = Layout::vertical([
-        Constraint::Percentage(70),
-        Constraint::Percentage(30),
-    ])
-    .split(area);
-
-    render_treemap(frame, app, chunks[0]);
-    render_ext_stats(frame, app, chunks[1]);
-}
-
-/// Render treemap blocks in the given area.
+/// Render treemap blocks in the right pane.
 fn render_treemap(frame: &mut Frame, app: &mut App, area: Rect) {
+    let depth_label = if app.treemap_depth > 1 {
+        format!(" Treemap [depth: {}] ", app.treemap_depth)
+    } else {
+        " Treemap ".to_string()
+    };
     let block = Block::default()
         .borders(Borders::ALL)
-        .title(" Treemap ");
+        .title(depth_label);
 
     let inner = block.inner(area);
     frame.render_widget(block, area);
 
-    let items = app.treemap_items();
-    let blocks = compute_treemap_blocks(&items, inner);
+    // Compute hierarchical treemap layout — directories subdivide their own rect.
+    let (blocks, entries) = app.compute_hierarchical_treemap(inner);
+
+    // Render the treemap blocks.
     frame.render_widget(TreemapWidget::new(&blocks), inner);
+
+    // Determine hovered group for border overlay.
+    let hovered_group = {
+        let (mx, my) = app.mouse_pos;
+        blocks
+            .iter()
+            .position(|b| {
+                mx >= b.rect.x
+                    && mx < b.rect.x + b.rect.width
+                    && my >= b.rect.y
+                    && my < b.rect.y + b.rect.height
+            })
+            .and_then(|idx| entries.get(idx))
+            .map(|e| e.top_group)
+    };
+
+    // Draw border around all blocks in the hovered group.
+    if let Some(group) = hovered_group {
+        let border_style = Style::default()
+            .fg(Color::White)
+            .add_modifier(Modifier::BOLD);
+
+        for (i, b) in blocks.iter().enumerate() {
+            if entries.get(i).map(|e| e.top_group) == Some(group) {
+                draw_block_border(frame.buffer_mut(), b.rect, inner, border_style);
+            }
+        }
+    }
+
+    // Store blocks and entries for hit-testing on mouse events.
+    app.last_blocks = blocks;
+    app.last_entries = entries;
+    app.last_treemap_area = inner;
 }
 
-/// Render extension statistics list in the given area.
-fn render_ext_stats(frame: &mut Frame, app: &App, area: Rect) {
-    let top_n = app.ext_stats.iter().take(10);
+/// Draw a border around a single block rect, only on edges not shared with
+/// adjacent same-group blocks (simplified: just draw all edges as highlight).
+fn draw_block_border(buf: &mut Buffer, rect: Rect, clip: Rect, style: Style) {
+    let x1 = rect.x.max(clip.x);
+    let y1 = rect.y.max(clip.y);
+    let x2 = (rect.x + rect.width).min(clip.x + clip.width);
+    let y2 = (rect.y + rect.height).min(clip.y + clip.height);
 
-    let items: Vec<ListItem> = top_n
-        .map(|stat| {
-            let color = app
-                .color_map
-                .get(&stat.extension)
-                .unwrap_or(Color::DarkGray);
+    if x1 >= x2 || y1 >= y2 {
+        return;
+    }
 
-            let line = Line::from(vec![
-                Span::styled("## ", Style::default().fg(color)),
-                Span::raw(format!(".{:<8}", stat.extension)),
-                Span::raw(format!("{:>10}", format_size(stat.total_size))),
-                Span::raw(format!("  ({} files)", stat.file_count)),
-            ]);
+    // Top and bottom edges
+    for x in x1..x2 {
+        buf[(x, y1)].set_style(style);
+        if y2 > y1 + 1 {
+            buf[(x, y2 - 1)].set_style(style);
+        }
+    }
+    // Left and right edges
+    for y in y1..y2 {
+        buf[(x1, y)].set_style(style);
+        if x2 > x1 + 1 {
+            buf[(x2 - 1, y)].set_style(style);
+        }
+    }
+}
 
-            ListItem::new(line)
+/// Render a tooltip near the mouse if hovering over a treemap block.
+fn render_tooltip(frame: &mut Frame, app: &App) {
+    let hovered_idx = {
+        let (mx, my) = app.mouse_pos;
+        app.last_blocks.iter().position(|b| {
+            mx >= b.rect.x
+                && mx < b.rect.x + b.rect.width
+                && my >= b.rect.y
+                && my < b.rect.y + b.rect.height
         })
-        .collect();
+    };
 
-    let list = List::new(items)
-        .block(Block::default().borders(Borders::ALL).title(" Extensions "));
+    let entry = match hovered_idx.and_then(|idx| app.last_entries.get(idx)) {
+        Some(e) => e,
+        None => return,
+    };
 
-    frame.render_widget(list, area);
+    let path = app.node_path(entry.node_id);
+    let tooltip_text = format!(" {} ", path);
+    let tooltip_width = tooltip_text.len() as u16;
+    let frame_area = frame.area();
+
+    // Position tooltip near mouse, clamped to screen.
+    let (mx, my) = app.mouse_pos;
+    let tx = if mx + tooltip_width + 2 < frame_area.width {
+        mx + 1
+    } else {
+        mx.saturating_sub(tooltip_width + 1)
+    };
+    let ty = if my > 0 { my - 1 } else { my + 1 };
+
+    let tooltip_area = Rect::new(
+        tx.min(frame_area.width.saturating_sub(tooltip_width)),
+        ty.min(frame_area.height.saturating_sub(1)),
+        tooltip_width.min(frame_area.width),
+        1,
+    );
+
+    let tooltip_style = Style::default().fg(Color::Black).bg(Color::White);
+
+    // Clear background and write tooltip text.
+    frame.render_widget(Clear, tooltip_area);
+    let buf = frame.buffer_mut();
+    buf.set_string(tooltip_area.x, tooltip_area.y, &tooltip_text, tooltip_style);
 }

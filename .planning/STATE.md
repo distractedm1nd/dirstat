@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: in-progress
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-03-16T18:38:00Z"
-last_activity: 2026-03-16 -- Completed 02-01-PLAN.md
+status: executing
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-03-17T09:30:39Z"
+last_activity: 2026-03-17 -- Completed 02-02-PLAN.md
 progress:
   total_phases: 4
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 4
-  completed_plans: 3
-  percent: 75
+  completed_plans: 4
+  percent: 100
 ---
 
 # Project State
@@ -21,33 +21,33 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-16)
 
 **Core value:** Fast, parallel filesystem scanning with an intuitive treemap visualization that helps users quickly find and reclaim disk space.
-**Current focus:** Phase 2: Tree View TUI
+**Current focus:** Phase 2: Tree View TUI (COMPLETE)
 
 ## Current Position
 
-Phase: 2 of 4 (Tree View TUI)
-Plan: 1 of 2 in current phase -- COMPLETE
+Phase: 2 of 4 (Tree View TUI) -- COMPLETE
+Plan: 2 of 2 in current phase -- COMPLETE
 Status: In Progress
-Last activity: 2026-03-16 -- Completed 02-01-PLAN.md
+Last activity: 2026-03-17 -- Completed 02-02-PLAN.md
 
-Progress: [████████░░] 75%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 3 min
-- Total execution time: 0.17 hours
+- Total plans completed: 4
+- Average duration: 3.5 min
+- Total execution time: 0.23 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-parallel-scanner | 2 | 8 min | 4 min |
-| 02-tree-view-tui | 1 | 2 min | 2 min |
+| 02-tree-view-tui | 2 | 6 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (3 min), 01-02 (5 min), 02-01 (2 min)
+- Last 5 plans: 01-01 (3 min), 01-02 (5 min), 02-01 (2 min), 02-02 (4 min)
 - Trend: Steady
 
 *Updated after each plan completion*
@@ -70,6 +70,9 @@ Recent decisions affecting current work:
 - 02-01: FlatRow stores both apparent and disk sizes plus parent sizes for percentage calculation
 - 02-01: TreeViewState owns expanded HashSet and rebuilds visible rows on each mutation
 - 02-01: format_row returns Line<'static> with Span-per-segment for flexible styling
+- 02-02: App::run owns event loop with 100ms poll timeout for responsive keyboard input
+- 02-02: Dual-pane 50/50 horizontal split; right pane placeholder for Phase 3 treemap
+- 02-02: Selected row highlighted with DarkGray bg / White fg via ListState
 
 ### Pending Todos
 
@@ -82,6 +85,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-16
-Stopped at: Completed 02-01-PLAN.md
+Last session: 2026-03-17
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None

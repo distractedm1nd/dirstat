@@ -27,7 +27,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **TMAP-01**: Squarified treemap renders colored blocks in terminal cells, sized proportionally
 - [ ] **TMAP-02**: Treemap blocks are color-coded by file extension
-- [ ] **TMAP-03**: Dual-pane layout shows directory tree and treemap side by side
+- [x] **TMAP-03**: Dual-pane layout shows directory tree and treemap side by side
 
 ### Extension Statistics
 
@@ -91,7 +91,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TREE-05 | Phase 2 | Complete |
 | TMAP-01 | Phase 3 | Pending |
 | TMAP-02 | Phase 3 | Pending |
-| TMAP-03 | Phase 2 | Pending |
+| TMAP-03 | Phase 2 | Complete |
 | EXTS-01 | Phase 3 | Pending |
 | EXTS-02 | Phase 3 | Pending |
 | OPS-01 | Phase 4 | Pending |

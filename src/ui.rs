@@ -1,6 +1,5 @@
-use ratatui::buffer::Buffer;
 use ratatui::layout::{Constraint, Layout, Rect};
-use ratatui::style::{Color, Modifier, Style};
+use ratatui::style::{Color, Style};
 use ratatui::widgets::{Block, Borders, Clear, List, ListItem, ListState};
 use ratatui::Frame;
 
@@ -66,7 +65,7 @@ fn render_treemap(frame: &mut Frame, app: &mut App, area: Rect) {
     // Render the treemap blocks.
     frame.render_widget(TreemapWidget::new(&blocks), inner);
 
-    // Determine hovered group for border overlay.
+    // Determine hovered group and grayscale non-hovered blocks.
     let hovered_group = {
         let (mx, my) = app.mouse_pos;
         blocks
@@ -81,15 +80,23 @@ fn render_treemap(frame: &mut Frame, app: &mut App, area: Rect) {
             .map(|e| e.top_group)
     };
 
-    // Draw border around all blocks in the hovered group.
     if let Some(group) = hovered_group {
-        let border_style = Style::default()
-            .fg(Color::White)
-            .add_modifier(Modifier::BOLD);
+        let dim_style = Style::default().bg(Color::Rgb(60, 60, 60));
+        let buf = frame.buffer_mut();
 
         for (i, b) in blocks.iter().enumerate() {
-            if entries.get(i).map(|e| e.top_group) == Some(group) {
-                draw_block_border(frame.buffer_mut(), b.rect, inner, border_style);
+            if entries.get(i).map(|e| e.top_group) != Some(group) {
+                // Grayscale this block
+                let x1 = b.rect.x.max(inner.x);
+                let y1 = b.rect.y.max(inner.y);
+                let x2 = (b.rect.x + b.rect.width).min(inner.x + inner.width);
+                let y2 = (b.rect.y + b.rect.height).min(inner.y + inner.height);
+                for y in y1..y2 {
+                    for x in x1..x2 {
+                        buf[(x, y)].set_style(dim_style);
+                        buf[(x, y)].set_fg(Color::Rgb(120, 120, 120));
+                    }
+                }
             }
         }
     }
@@ -98,34 +105,6 @@ fn render_treemap(frame: &mut Frame, app: &mut App, area: Rect) {
     app.last_blocks = blocks;
     app.last_entries = entries;
     app.last_treemap_area = inner;
-}
-
-/// Draw a border around a single block rect, only on edges not shared with
-/// adjacent same-group blocks (simplified: just draw all edges as highlight).
-fn draw_block_border(buf: &mut Buffer, rect: Rect, clip: Rect, style: Style) {
-    let x1 = rect.x.max(clip.x);
-    let y1 = rect.y.max(clip.y);
-    let x2 = (rect.x + rect.width).min(clip.x + clip.width);
-    let y2 = (rect.y + rect.height).min(clip.y + clip.height);
-
-    if x1 >= x2 || y1 >= y2 {
-        return;
-    }
-
-    // Top and bottom edges
-    for x in x1..x2 {
-        buf[(x, y1)].set_style(style);
-        if y2 > y1 + 1 {
-            buf[(x, y2 - 1)].set_style(style);
-        }
-    }
-    // Left and right edges
-    for y in y1..y2 {
-        buf[(x1, y)].set_style(style);
-        if x2 > x1 + 1 {
-            buf[(x2 - 1, y)].set_style(style);
-        }
-    }
 }
 
 /// Render a tooltip near the mouse if hovering over a treemap block.

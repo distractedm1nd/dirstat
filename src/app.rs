@@ -263,21 +263,14 @@ impl App {
         loop {
             terminal.draw(|frame| ui::draw(frame, self))?;
 
+            // Wait for at least one event.
             if event::poll(Duration::from_millis(100))? {
-                match event::read()? {
-                    Event::Key(key_event) => {
-                        if key_event.kind == KeyEventKind::Press {
-                            self.handle_key(key_event.code);
-                        }
-                    }
-                    Event::Mouse(mouse_event) => {
-                        self.handle_mouse(
-                            mouse_event.kind,
-                            mouse_event.column,
-                            mouse_event.row,
-                        );
-                    }
-                    _ => {}
+                self.process_event(event::read()?);
+
+                // Drain all remaining queued events before re-rendering.
+                // This prevents mouse move events from piling up and causing lag.
+                while event::poll(Duration::ZERO)? {
+                    self.process_event(event::read()?);
                 }
             }
 
@@ -286,5 +279,19 @@ impl App {
             }
         }
         Ok(())
+    }
+
+    fn process_event(&mut self, ev: Event) {
+        match ev {
+            Event::Key(key_event) => {
+                if key_event.kind == KeyEventKind::Press {
+                    self.handle_key(key_event.code);
+                }
+            }
+            Event::Mouse(mouse_event) => {
+                self.handle_mouse(mouse_event.kind, mouse_event.column, mouse_event.row);
+            }
+            _ => {}
+        }
     }
 }

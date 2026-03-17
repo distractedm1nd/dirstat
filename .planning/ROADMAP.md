@@ -85,5 +85,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. Parallel Scanner | 2/2 | Complete   | 2026-03-16 |
 | 2. Tree View TUI | 2/2 | Complete   | 2026-03-17 |
-| 3. Treemap and Extensions | 0/2 | Not started | - |
+| 3. Treemap and Extensions | 1/2 | In Progress|  |
 | 4. File Operations | 0/? | Not started | - |

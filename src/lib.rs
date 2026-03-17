@@ -5,5 +5,6 @@ pub mod progress;
 pub mod scanner;
 pub mod size;
 pub mod tree;
+pub mod treemap_widget;
 pub mod tui_tree;
 pub mod ui;

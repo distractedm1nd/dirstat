@@ -454,10 +454,12 @@ dependencies = [
  "clap",
  "crossbeam",
  "crossbeam-channel",
+ "crossterm",
  "ignore",
  "indicatif",
  "ratatui",
  "tempfile",
+ "treemap",
 ]
 
 [[package]]
@@ -1608,6 +1610,12 @@ name = "time-core"
 version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7694e1cfe791f8d31026952abf09c69ca6f6fa4e1a1229e18988f06a04a12dca"
+
+[[package]]
+name = "treemap"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a1571f89da27a5e1aa83304ee1ab9519ea8c6432b4c8903aaaa6c9a9eecb6f36"
 
 [[package]]
 name = "typenum"

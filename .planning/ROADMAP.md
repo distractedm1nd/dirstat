@@ -47,8 +47,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Tree view state machine, flattening logic, navigation, and unit tests
-- [ ] 02-02-PLAN.md — App struct, event loop, dual-pane UI rendering, and main.rs TUI integration
+- [x] 02-01-PLAN.md — Tree view state machine, flattening logic, navigation, and unit tests
+- [x] 02-02-PLAN.md — App struct, event loop, dual-pane UI rendering, and main.rs TUI integration
 
 ### Phase 3: Treemap and Extensions
 **Goal**: User can visually identify large files and file-type distribution through a colored treemap and extension statistics panel
@@ -58,11 +58,11 @@ Plans:
   1. Right pane renders a squarified treemap with colored blocks sized proportionally to file/directory sizes
   2. Treemap blocks are color-coded by file extension, and the same colors appear in the extension statistics panel
   3. Extension statistics panel shows top file types ranked by total size consumed
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
+- [ ] 03-01-PLAN.md — Color map, extension stats aggregation, and treemap widget with unit tests
+- [ ] 03-02-PLAN.md — Wire treemap and extension stats into App and UI, visual verification
 
 ### Phase 4: File Operations
 **Goal**: User can delete space-hogging files and directories directly from the TUI and see the results immediately
@@ -85,5 +85,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. Parallel Scanner | 2/2 | Complete   | 2026-03-16 |
 | 2. Tree View TUI | 2/2 | Complete   | 2026-03-17 |
-| 3. Treemap and Extensions | 0/? | Not started | - |
+| 3. Treemap and Extensions | 0/2 | Not started | - |
 | 4. File Operations | 0/? | Not started | - |
